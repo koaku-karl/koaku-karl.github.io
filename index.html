@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Koaku/Karl — フリーBGM配布 | Free BGM</title>
+    <meta name="description" content="Koaku/Karl のホームページ。音楽（dwellcore）、雑文、自作の数学テキストと、フリーBGMの無料ダウンロード。Homepage of Koaku/Karl: music (dwellcore), miscellaneous writing, original mathematics texts, and free BGM downloads." />
+    <meta property="og:title" content="Koaku/Karl" />
+    <meta property="og:description" content="音楽・雑文・数学テキスト・フリーBGM配布。Music, writing, mathematics texts, and free BGM downloads." />
+    <meta property="og:type" content="website" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;700;800&family=IBM+Plex+Mono:wght@400;500&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet" />
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+      body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+    </style>
+    <style>
+      :root{
+        --bg:#ececf0;
+        --bg-deep:#dedee8;
+        --panel:#f6f6f9;
+        --ink:#181422;
+        --ink-soft:#4a445e;
+        --ink-faint:#7c7594;
+        --line:#c6c2d6;
+        --violet:#3d2a8f;
+        --violet-bright:#5a43c4;
+        --rust:#b3402a;
+        --shadow:rgba(24,20,34,.18);
+      }
+      @media (prefers-color-scheme: dark){
+        :root{
+          --bg:#0c0a13;
+          --bg-deep:#07060c;
+          --panel:#14111f;
+          --ink:#e8e5f2;
+          --ink-soft:#b3acc9;
+          --ink-faint:#7e7699;
+          --line:#2c2742;
+          --violet:#8d7bf0;
+          --violet-bright:#a894ff;
+          --rust:#e0684e;
+          --shadow:rgba(0,0,0,.5);
+        }
+      }
+      *{ box-sizing:border-box; }
+      html{ scroll-behavior:smooth; }
+
+      /* page background photo — Kousuke's eyes, laid under everything */
+      .bg-photo{
+        position:fixed; inset:0; z-index:-1; pointer-events:none;
+        background:url("assets/kousuke-eyes.png") center 30% / cover no-repeat;
+        opacity:.14; filter:saturate(.85);
+      }
+      @media (prefers-color-scheme: dark){
+        .bg-photo{ opacity:.17; }
+      }
+      body{
+        margin:0;
+        background:var(--bg);
+        color:var(--ink);
+        font-family:"Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", sans-serif;
+        line-height:1.9;
+        -webkit-font-smoothing:antialiased;
+      }
+      .serif{ font-family:"Shippori Mincho B1", "Hiragino Mincho ProN", serif; }
+      .mono{ font-family:"IBM Plex Mono", monospace; }
+      img{ display:block; max-width:100%; }
+      a{ color:var(--violet-bright); }
+
+      /* ---------- nav ---------- */
+      nav{
+        position:sticky; top:0; z-index:40;
+        background:color-mix(in srgb, var(--bg) 88%, transparent);
+        backdrop-filter:blur(10px);
+        border-bottom:1px solid var(--line);
+      }
+      .nav-inner{
+        max-width:980px; margin:0 auto; padding:0 20px;
+        display:flex; align-items:center; gap:6px; flex-wrap:wrap;
+      }
+      .nav-inner a{
+        color:var(--ink-soft); text-decoration:none;
+        font-size:.86rem; letter-spacing:.08em;
+        padding:12px 12px; min-height:44px; display:inline-flex; align-items:center;
+      }
+      .nav-inner a:hover{ color:var(--ink); }
+      .nav-inner a .no{ color:var(--violet); font-family:"IBM Plex Mono",monospace; font-size:.72rem; margin-right:6px; }
+      .nav-spacer{ flex:1; }
+      .nav-note{ font-family:"IBM Plex Mono",monospace; font-size:.68rem; color:var(--ink-faint); letter-spacing:.14em; padding:12px 0; }
+      .lang-toggle{ display:flex; border:1px solid var(--line); border-radius:999px; overflow:hidden; margin-left:12px; flex:none; }
+      .lang-toggle button{
+        appearance:none; border:0; background:transparent; color:var(--ink-faint);
+        font-family:"IBM Plex Mono",monospace; font-size:.7rem; letter-spacing:.12em;
+        padding:6px 13px; min-height:32px; cursor:pointer;
+      }
+      .lang-toggle button[aria-pressed="true"]{ background:var(--ink); color:var(--bg); }
+      .lang-toggle button:focus-visible{ outline:2px solid var(--violet-bright); outline-offset:-2px; }
+
+      main{ max-width:980px; margin:0 auto; padding:0 20px; }
+
+      /* ---------- top ---------- */
+      .top{ padding:72px 0 8px; }
+      h1{
+        font-family:"Shippori Mincho B1",serif; font-weight:800;
+        font-size:clamp(3rem, 9vw, 5.2rem); line-height:1.05; margin:0 0 26px;
+        letter-spacing:.01em;
+      }
+      h1 .slash{ color:var(--violet); }
+      .intro{ font-size:1.05rem; max-width:36em; margin:0; }
+      .intro + .intro{ margin-top:14px; }
+      .intro strong{ color:var(--violet-bright); font-weight:700; }
+
+      /* pictures — placed, not explained */
+      .pics{
+        display:grid; grid-template-columns:repeat(3,1fr); gap:18px;
+        margin:52px 0 0; align-items:start;
+      }
+      .pics img{
+        width:100%; height:100%; object-fit:cover; aspect-ratio:4/4.6;
+        box-shadow:0 18px 40px var(--shadow); background:var(--panel);
+      }
+      .pics img:nth-child(1){ transform:rotate(-1.2deg); }
+      .pics img:nth-child(2){ transform:rotate(.8deg); margin-top:22px; }
+      .pics img:nth-child(3){ transform:rotate(-.6deg); }
+
+      /* ---------- sections ---------- */
+      section{ padding:64px 0 6px; scroll-margin-top:70px; }
+      .sec-head{ display:flex; align-items:baseline; gap:16px; flex-wrap:wrap; margin-bottom:14px; }
+      .sec-head .no{ font-family:"IBM Plex Mono",monospace; color:var(--rust); font-size:.82rem; letter-spacing:.2em; }
+      h2{ font-family:"Shippori Mincho B1",serif; font-weight:800; font-size:clamp(1.7rem,4.6vw,2.4rem); margin:0; line-height:1.25; }
+      section p{ max-width:40em; color:var(--ink-soft); margin:0 0 14px; font-size:.98rem; }
+      section p strong{ color:var(--ink); }
+      .pending{ color:var(--ink-faint); font-size:.92rem; }
+      [hidden]{ display:none !important; }
+
+      /* entry lists — titles only; the text itself lives behind the link */
+      .entry-list{ list-style:none; margin:6px 0 0; padding:0; max-width:44em; }
+      .entry-list:empty{ margin:0; }
+      .entry-list li{ border-bottom:1px dashed var(--line); }
+      .entry-list li:last-child{ border-bottom:none; }
+      .entry-list a{
+        display:flex; gap:14px; align-items:baseline; flex-wrap:wrap;
+        padding:10px 0; text-decoration:none; color:var(--ink);
+        font-family:"Shippori Mincho B1",serif; font-weight:700; font-size:1rem;
+      }
+      .entry-list a:hover{ color:var(--violet-bright); }
+      .entry-list .meta{
+        font-family:"IBM Plex Mono",monospace; font-weight:400; font-size:.72rem; letter-spacing:.1em;
+        color:var(--ink-faint);
+      }
+      .entry-list .fmt{
+        font-family:"IBM Plex Mono",monospace; font-weight:400; font-size:.62rem; letter-spacing:.14em;
+        color:var(--rust); border:1px solid var(--rust); border-radius:3px; padding:2px 7px; flex:none;
+      }
+
+      /* essay reading view — one entry only */
+      #essay-view{ padding:56px 0 6px; }
+      .back-link{
+        display:inline-flex; align-items:center; min-height:44px;
+        font-family:"IBM Plex Mono",monospace; font-size:.78rem; letter-spacing:.1em;
+        color:var(--ink-soft); text-decoration:none;
+      }
+      .back-link:hover{ color:var(--ink); }
+      .essay{ max-width:40em; }
+      .essay h2{ margin:10px 0 8px; }
+      .essay .meta{ font-family:"IBM Plex Mono",monospace; font-size:.72rem; letter-spacing:.12em; color:var(--ink-faint); margin:0 0 22px; }
+      .essay p{ color:var(--ink-soft); font-size:.98rem; margin:0 0 14px; }
+
+      .human-banner{
+        border:2px solid var(--ink); padding:13px 18px; margin:20px 0 24px;
+        font-family:"IBM Plex Mono",monospace; letter-spacing:.05em; font-size:.88rem;
+        display:flex; gap:12px; align-items:center; flex-wrap:wrap; max-width:44em;
+      }
+      .human-banner .dot{ width:9px; height:9px; border-radius:50%; background:var(--rust); flex:none; }
+
+      .bandcamp-link{
+        display:inline-flex; align-items:center; gap:12px; flex-wrap:wrap;
+        margin:2px 0 24px; padding:12px 16px; max-width:44em;
+        border:1px solid var(--line); background:var(--panel);
+        text-decoration:none; color:var(--ink);
+        font-family:"IBM Plex Mono",monospace; font-size:.88rem; letter-spacing:.03em;
+      }
+      .bandcamp-link:hover{ border-color:var(--violet-bright); color:var(--violet-bright); }
+      .bandcamp-link .bc-label{ color:var(--rust); font-size:.64rem; letter-spacing:.18em; flex:none; }
+      .bandcamp-link .bc-arrow{ color:var(--violet-bright); flex:none; }
+
+      .list{ list-style:none; margin:6px 0 0; padding:0; max-width:44em; }
+      .list li{
+        display:flex; gap:14px; align-items:baseline; flex-wrap:wrap;
+        padding:9px 0; border-bottom:1px dashed var(--line);
+        font-family:"Shippori Mincho B1",serif; font-weight:700; font-size:1rem;
+      }
+      .list li:last-child{ border-bottom:none; }
+      .list .tag{
+        font-family:"IBM Plex Mono",monospace; font-weight:400; font-size:.62rem; letter-spacing:.14em;
+        color:var(--rust); border:1px solid var(--rust); border-radius:3px; padding:2px 7px; flex:none;
+      }
+      .list .en-title{
+        font-family:"IBM Plex Mono",monospace; font-weight:400; font-size:.78rem; letter-spacing:.04em;
+        color:var(--ink-faint);
+      }
+      .list li a{
+        display:flex; gap:14px; align-items:baseline; flex-wrap:wrap; flex:1;
+        color:inherit; text-decoration:none;
+      }
+      .list li a:hover{ color:var(--violet-bright); }
+      .list li a:focus-visible{ outline:2px solid var(--violet-bright); outline-offset:3px; }
+      .list .yt-arrow{ color:var(--violet-bright); flex:none; font-size:.85em; }
+
+      footer{
+        margin-top:80px; border-top:2px solid var(--ink);
+        padding:24px 0 38px; display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap;
+        font-family:"IBM Plex Mono",monospace; font-size:.7rem; letter-spacing:.16em; color:var(--ink-faint);
+      }
+
+      @media (max-width:700px){
+        .pics{ grid-template-columns:1fr; max-width:420px; }
+        .pics img:nth-child(2){ margin-top:0; }
+        .nav-note{ display:none; }
+        .top{ padding-top:48px; }
+      }
+      @media (prefers-reduced-motion: reduce){
+        html{ scroll-behavior:auto; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="bg-photo" aria-hidden="true"></div>
+    <nav aria-label="案内">
+      <div class="nav-inner">
+        <a href="#music"><span class="no">01</span><span class="i18n" data-ja="音楽" data-en="Music">音楽</span></a>
+        <a href="#writing"><span class="no">02</span><span class="i18n" data-ja="雑文" data-en="Writing">雑文</span></a>
+        <a href="#math"><span class="no">03</span><span class="i18n" data-ja="数学テキスト" data-en="Mathematics">数学テキスト</span></a>
+        <a href="#bgm"><span class="no">04</span><span class="i18n" data-ja="フリーBGM" data-en="Free BGM">フリーBGM</span></a>
+        <span class="nav-spacer"></span>
+        <span class="nav-note">KOAKU / KARL</span>
+        <div class="lang-toggle" role="group" aria-label="Language / 言語">
+          <button type="button" id="lang-ja" aria-pressed="true">JA</button>
+          <button type="button" id="lang-en" aria-pressed="false">EN</button>
+        </div>
+      </div>
+    </nav>
+
+    <main>
+      <div id="home-view">
+      <!-- ================= TOP ================= -->
+      <div class="top">
+        <h1>Koaku<span class="slash">/</span>Karl</h1>
+        <p class="intro i18n-html" data-ja="ビジュアルと音楽と雑文を生成する。イルビエントやダブ、アブストラクト・ヒップホップやSFCゲーム音楽に影響を受けている。" data-en="Makes visuals, music and miscellaneous writing. Influenced by illbient, dub, abstract hip-hop and Super Famicom game music.">ビジュアルと音楽と雑文を生成する。イルビエントやダブ、アブストラクト・ヒップホップやSFCゲーム音楽に影響を受けている。</p>
+        <div class="pics">
+          <img src="assets/face-sketch.png" alt="" width="670" height="616" />
+          <img src="assets/face-blue.png" alt="" width="458" height="562" />
+          <img src="assets/face-painted.png" alt="" width="504" height="662" />
+        </div>
+      </div>
+
+      <!-- ================= 01 MUSIC ================= -->
+      <section id="music">
+        <div class="sec-head">
+          <span class="no">01</span>
+          <h2 class="i18n" data-ja="音楽" data-en="Music">音楽</h2>
+        </div>
+        <p class="i18n-html" data-ja="低域と残響の音楽。ジャンル名は &lt;strong&gt;dwellcore&lt;/strong&gt;。" data-en="Music of low end and reverberation. The genre name is &lt;strong&gt;dwellcore&lt;/strong&gt;.">低域と残響の音楽。ジャンル名は <strong>dwellcore</strong>。</p>
+
+        <div class="human-banner">
+          <span class="dot" aria-hidden="true"></span>
+          <span>ALL MUSIC BY KARL — A HUMAN. No AI was used to make this music.</span>
+        </div>
+
+        <a class="bandcamp-link" href="https://karl7.bandcamp.com/" target="_blank" rel="noopener noreferrer">
+          <span class="bc-label">BANDCAMP</span>
+          <span>karl7.bandcamp.com</span>
+          <span class="bc-arrow" aria-hidden="true">↗</span>
+        </a>
+
+        <ul class="list">
+          <li><a href="https://www.youtube.com/playlist?list=PLBbL-0vgI22s" target="_blank" rel="noopener noreferrer"><span class="tag">MIX</span><span>Karl mixes #1 – #12</span><span class="yt-arrow" aria-hidden="true">↗</span></a></li>
+          <li><a href="https://youtu.be/YwQAotX3Fvc" target="_blank" rel="noopener noreferrer"><span class="tag">TRACK</span><span>最も明るい部屋</span><span class="en-title">— The Brightest Room</span><span class="yt-arrow" aria-hidden="true">↗</span></a></li>
+          <li><a href="https://youtu.be/OHVva3-qQQc" target="_blank" rel="noopener noreferrer"><span class="tag">MV</span><span>万里紗、ゆっくり麗無だぜ</span><span class="en-title">— Marisa, Take It Easy, Reimu</span><span class="yt-arrow" aria-hidden="true">↗</span></a></li>
+          <li><a href="https://youtube.com/shorts/YsTwXpm7qPk" target="_blank" rel="noopener noreferrer"><span class="tag">SHORT</span><span>中域の影</span><span class="en-title">— Shadow of the Midrange</span><span class="yt-arrow" aria-hidden="true">↗</span></a></li>
+        </ul>
+      </section>
+
+      <!-- ================= 02 WRITING ================= -->
+      <section id="writing">
+        <div class="sec-head">
+          <span class="no">02</span>
+          <h2 class="i18n" data-ja="雑文" data-en="Writing">雑文</h2>
+        </div>
+        <p class="i18n" data-ja="ブログの雑文。" data-en="Miscellaneous writing from the blog.">ブログの雑文。</p>
+        <!-- 雑文1件 = ここに1行追加し、本文は下の #essay-entries に置く。行の形:
+          <li><a href="#writing/SLUG"><span>タイトル</span><span class="meta">YYYY-MM-DD</span></a></li> -->
+        <ul class="entry-list" id="writing-list"></ul>
+        <p class="pending i18n" id="writing-empty" data-ja="まだ記事がありません。" data-en="No entries yet.">まだ記事がありません。</p>
+      </section>
+
+      <!-- ================= 03 MATH ================= -->
+      <section id="math">
+        <div class="sec-head">
+          <span class="no">03</span>
+          <h2 class="i18n" data-ja="数学テキスト" data-en="Mathematics texts">数学テキスト</h2>
+        </div>
+        <p class="i18n" data-ja="自作の数学テキスト。版（état）を重ねて公開する。古い版は消さない。" data-en="Original mathematics texts, published in successive versions (états). Old versions are never deleted.">自作の数学テキスト。版（état）を重ねて公開する。古い版は消さない。</p>
+        <!-- 数学テキスト1件 = PDFを assets/texts/ に置き、ここに1行追加する。行の形:
+          <li><a href="assets/texts/SLUG.pdf" target="_blank" rel="noopener noreferrer"><span class="fmt">PDF</span><span>タイトル</span><span class="meta">ÉTAT 1</span></a></li> -->
+        <ul class="entry-list" id="math-list"></ul>
+        <p class="pending i18n" id="math-empty" data-ja="まだPDFがありません。" data-en="No PDFs yet.">まだPDFがありません。</p>
+      </section>
+
+      <!-- ================= 04 FREE BGM ================= -->
+      <section id="bgm">
+        <div class="sec-head">
+          <span class="no">04</span>
+          <h2 class="i18n" data-ja="フリーBGM" data-en="Free BGM">フリーBGM</h2>
+        </div>
+        <p class="i18n" data-ja="フリーBGMの配布。ダウンロードして使える。" data-en="Free BGM tracks, available for download.">フリーBGMの配布。ダウンロードして使える。</p>
+        <!-- フリーBGM1件 = 音源を assets/bgm/ に置き、ここに1行追加する。行の形:
+          <li><a href="assets/bgm/SLUG.mp3" download><span class="fmt">MP3</span><span>タイトル</span><span class="meta">長さ・ループ等</span></a></li> -->
+        <ul class="entry-list" id="bgm-list"></ul>
+        <p class="pending i18n" id="bgm-empty" data-ja="まだBGMがありません。" data-en="No BGM tracks yet.">まだBGMがありません。</p>
+      </section>
+
+      <footer>
+        <span>KOAKU / KARL</span>
+        <span><span class="i18n" data-ja="連絡先" data-en="CONTACT">連絡先</span> — <a href="mailto:unwell760@gmail.com">unwell760@gmail.com</a></span>
+        <span>VISUAL · MUSIC · WRITING · MATHEMATICS</span>
+      </footer>
+      </div><!-- /#home-view -->
+
+      <!-- ============ ESSAY VIEW — #writing/<slug> で1件だけ表示 ============ -->
+      <article id="essay-view" hidden>
+        <a class="back-link" href="#writing">←&nbsp;<span class="i18n" data-ja="雑文" data-en="Writing">雑文</span></a>
+        <div id="essay-entries">
+          <!-- 雑文の本文はここに1件ずつ置く。形:
+            <section class="essay" data-slug="SLUG" hidden>
+              <h2>タイトル</h2>
+              <p class="meta">YYYY-MM-DD</p>
+              <p>本文…</p>
+            </section> -->
+          <p class="pending i18n" id="essay-notfound" data-ja="まだ記事がありません。" data-en="No entries yet.">まだ記事がありません。</p>
+        </div>
+      </article>
+    </main>
+    <script>
+      (function () {
+        var btnJa = document.getElementById('lang-ja');
+        var btnEn = document.getElementById('lang-en');
+        function setLang(lang) {
+          document.documentElement.lang = lang === 'en' ? 'en' : 'ja';
+          var textEls = document.querySelectorAll('.i18n');
+          for (var i = 0; i < textEls.length; i++) {
+            var t = textEls[i].getAttribute(lang === 'en' ? 'data-en' : 'data-ja');
+            if (t !== null) textEls[i].textContent = t;
+          }
+          var htmlEls = document.querySelectorAll('.i18n-html');
+          for (var j = 0; j < htmlEls.length; j++) {
+            var h = htmlEls[j].getAttribute(lang === 'en' ? 'data-en' : 'data-ja');
+            if (h !== null) htmlEls[j].innerHTML = h;
+          }
+          btnJa.setAttribute('aria-pressed', lang === 'ja' ? 'true' : 'false');
+          btnEn.setAttribute('aria-pressed', lang === 'en' ? 'true' : 'false');
+        }
+        btnJa.addEventListener('click', function () { setLang('ja'); });
+        btnEn.addEventListener('click', function () { setLang('en'); });
+
+        /* entry lists: once a list has entries, its empty line goes away */
+        function refreshEmpty(listId, emptyId) {
+          var list = document.getElementById(listId);
+          var empty = document.getElementById(emptyId);
+          if (list && empty) empty.hidden = list.getElementsByTagName('li').length > 0;
+        }
+        refreshEmpty('writing-list', 'writing-empty');
+        refreshEmpty('math-list', 'math-empty');
+
+        /* essay routing: #writing/<slug> shows only that entry */
+        var homeView = document.getElementById('home-view');
+        var essayView = document.getElementById('essay-view');
+        function route() {
+          var hash = window.location.hash || '';
+          var m = /^#writing\/(.+)$/.exec(hash);
+          if (!m) {
+            homeView.hidden = false;
+            essayView.hidden = true;
+            if (hash.length > 1) {
+              var target = document.getElementById(hash.slice(1));
+              if (target && homeView.contains(target)) target.scrollIntoView();
+            }
+            return;
+          }
+          var slug = m[1];
+          try { slug = decodeURIComponent(slug); } catch (e) { /* keep raw slug */ }
+          var essays = essayView.querySelectorAll('.essay');
+          var found = null;
+          for (var k = 0; k < essays.length; k++) {
+            if (essays[k].getAttribute('data-slug') === slug) found = essays[k];
+          }
+          for (var n = 0; n < essays.length; n++) essays[n].hidden = essays[n] !== found;
+          var nf = document.getElementById('essay-notfound');
+          if (nf) nf.hidden = !!found;
+          homeView.hidden = true;
+          essayView.hidden = false;
+          window.scrollTo(0, 0);
+        }
+        window.addEventListener('hashchange', route);
+        route();
+      })();
+    </script>
+  </body>
+</html>
